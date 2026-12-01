@@ -50,7 +50,6 @@ header p{margin:2px 0 0;color:var(--muted);font-size:13.5px}
 .row.two{grid-template-columns:1fr 1fr}
 .row.three{grid-template-columns:repeat(3,1fr)}
 .row+.row,.row+label.fld,label.fld+.row,label.fld+label.fld{margin-top:12px}
-.row>*,.fromto>*{margin-top:0!important}
 label.fld{display:block;font-size:13px;color:var(--muted);font-weight:500}
 label.fld>span.l{display:block;margin-bottom:5px}
 select,input[type=text],input[type=number]{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px;appearance:none;-webkit-appearance:none}
@@ -144,7 +143,7 @@ details.adv summary{cursor:pointer;color:var(--brand);font-weight:500;min-height
     <div class="mark" aria-hidden="true">VM</div>
     <div>
       <h1>Tính cước chuyển phát Văn Minh</h1>
-      <p>Theo bảng cước hiệu lực 21/04/2026 · giá đã gồm VAT</p>
+      <p>Theo bảng cước mới từ 01/12/2026 · giá đã gồm VAT</p>
     </div>
   </header>
 
@@ -208,21 +207,18 @@ details.adv summary{cursor:pointer;color:var(--brand);font-weight:500;min-height
       <section class="sec" id="secW">
         <h2>Khối lượng</h2>
         <div class="row two">
-          <label class="fld"><span class="l">Tổng trọng lượng thực</span>
+          <label class="fld"><span class="l">Trọng lượng thực</span>
             <span class="unit"><input id="w" type="text" inputmode="decimal" placeholder="VD: 2,5"><i>kg</i></span></label>
-          <label class="fld"><span class="l">Số kiện</span>
-            <span class="unit"><input id="pk" type="number" min="1" step="1" value="1" inputmode="numeric"><i>kiện</i></span></label>
+          <label class="chk" style="align-self:end;min-height:44px"><input type="checkbox" id="over"><span>Hàng quá khổ<small>một chiều dài hơn 3m</small></span></label>
         </div>
-        <label class="chk" style="margin-top:12px;min-height:32px"><input type="checkbox" id="over"><span>Hàng quá khổ<small>một chiều dài hơn 3m</small></span></label>
-        <p class="hint" id="pkHint" hidden>Nhập tổng trọng lượng của cả lô. Nếu có kích thước, nhập kích thước của 1 kiện.</p>
         <details class="adv">
-          <summary>Kích thước 1 kiện, hàng đi theo người, cách làm tròn</summary>
+          <summary>Kích thước, hàng đi theo người, cách làm tròn</summary>
           <div class="row three" style="margin-top:10px">
             <label class="fld"><span class="l">Dài</span><span class="unit"><input id="dl" type="text" inputmode="decimal"><i>cm</i></span></label>
             <label class="fld"><span class="l">Rộng</span><span class="unit"><input id="dw" type="text" inputmode="decimal"><i>cm</i></span></label>
             <label class="fld"><span class="l">Cao</span><span class="unit"><input id="dh" type="text" inputmode="decimal"><i>cm</i></span></label>
           </div>
-          <p class="hint">Cân quy đổi = Dài × Rộng × Cao ÷ 6.000, nhân với số kiện. Chỉ dùng khi lớn hơn cân thực quá 10kg. Cạnh nhỏ hơn 8cm tính là 8cm.</p>
+          <p class="hint">Cân quy đổi = Dài × Rộng × Cao ÷ 6.000. Chỉ dùng khi lớn hơn cân thực quá 10kg. Cạnh nhỏ hơn 8cm tính là 8cm.</p>
           <div class="row two" id="rowEsc" style="margin-top:10px">
             <label class="fld"><span class="l">Hàng đi theo người</span>
               <select id="esc">
@@ -272,18 +268,9 @@ details.adv summary{cursor:pointer;color:var(--brand);font-weight:500;min-height
           <label class="fld"><span class="l">Tiền thu hộ (COD)</span><span class="unit"><input id="cod" class="money" type="text" inputmode="numeric" placeholder="0"><i>đ</i></span></label>
         </div>
         <p class="hint" id="valHint"></p>
-        <div id="boxHeavy" style="margin-top:12px">
-        <div class="row two" style="align-items:end">
-          <label class="fld"><span class="l">Phụ phí hàng nặng</span>
-            <span class="unit"><input id="heavy" class="money" type="text" inputmode="numeric" placeholder="Nhập số tiền"><i>đ</i></span></label>
-          <label class="fld"><span class="l">Phụ phí hàng quá khổ</span>
-            <span class="unit"><input id="overFee" class="money" type="text" inputmode="numeric" placeholder="Tự tính"><i>đ</i></span></label>
-        </div>
-        <p class="hint">Phụ phí hàng nặng chỉ tính khi bạn nhập số tiền, để trống là không thu. Phụ phí hàng quá khổ để trống thì tự tính khi đã tích “Hàng quá khổ”, nhập 0 là không thu.</p>
-        </div>
         <div style="display:grid;gap:12px;margin-top:14px">
           <label class="chk" id="boxMart"><input type="checkbox" id="mart"><span>Giao hàng siêu thị (đồng kiểm)</span></label>
-          <label class="chk" id="boxGate" hidden><input type="checkbox" id="gate" checked><span>Phụ thu vé ra vào cửa bến<small>10.000đ/chiếc cho xe đạp điện, xe máy</small></span></label>
+          <label class="chk" id="boxGate" hidden><input type="checkbox" id="gate" checked><span>Phụ thu vé ra vào cửa bến<small>10.000đ/chiếc cho xe máy, xe đạp điện đi hoặc đến Bưu cục Ngọc Hồi (Hà Nội)</small></span></label>
         </div>
         <label class="fld" style="margin-top:14px"><span class="l">Nếu phải hoàn hàng</span>
           <select id="ret">
@@ -303,7 +290,7 @@ details.adv summary{cursor:pointer;color:var(--brand);font-weight:500;min-height
   <details class="panel rules">
     <summary>Quy định chung cần nhớ</summary>
     <ul>
-      <li>Cước tính theo tổng trọng lượng thực của cả lô (nhiều kiện gộp chung). Nếu cân quy đổi vượt cân thực quá 10kg thì tính theo cân quy đổi.</li>
+      <li>Cước tính theo trọng lượng thực. Nếu cân quy đổi vượt cân thực quá 10kg thì tính theo cân quy đổi.</li>
       <li>Cước nội tỉnh khu vực Hà Nội đã gồm nhận và giao tại nhà.</li>
       <li>Làm tròn tiền cước: phần lẻ dưới 500đ bỏ, từ 500đ trở lên tính 1.000đ.</li>
       <li>Phụ phí tính theo trọng lượng thực: dưới 500g bỏ, từ 500g tính 1kg.</li>
@@ -336,16 +323,16 @@ const S3=(a,b,c,e,t)=>({tiers:[[.5,a],[1,b],[2,c]],extra:e,time:t});
 const TAR={
   HN_HN:{fast:{tiers:[[2,33000]],extra:3200,time:'12h – 24h'}},
   INP:{fast:S1(28000,33000,1700,'12h – 24h')},
-  CV:{fast:S1(33000,38000,2200,'12h – 24h'),save:S1(25000,29000,1700,'2 – 3 ngày')},
-  LV:{fast:S1(38000,40000,2700,'12h – 24h'),save:S1(25000,29000,1800,'2 – 3 ngày')},
+  CV:{fast:S1(33000,38000,2200,'12h – 24h'),save:S1(25000,29000,1700,'36h – 48h')},
+  LV:{fast:S1(38000,40000,2700,'12h – 24h'),save:S1(25000,29000,1800,'36h – 48h')},
   DN_DN:{fast:S3(28000,28000,33000,1700,'12h – 24h')},
   QT_QT:{fast:S3(28000,28000,33000,1700,'12h – 24h')},
-  HN_DN:{fast:S3(48000,58000,63000,6200,'36h – 40h'),save:S3(43000,48000,53000,4700,'3 – 4 ngày')},
-  X_DN:{fast:S3(43000,48000,53000,5200,'36h – 40h'),save:S3(28000,33000,38000,4200,'3 – 4 ngày')},
-  HN_QT:{fast:S3(43000,43000,48000,4700,'18h – 30h'),save:S3(33000,38000,43000,3700,'2 – 3 ngày')},
-  TH_QT:{fast:S3(33000,38000,40000,2700,'18h – 30h'),save:S3(25000,29000,33000,2200,'2 – 3 ngày')},
-  X_QT:{fast:S3(28000,33000,38000,2200,'12h – 24h'),save:S3(23000,25000,29000,1700,'2 – 3 ngày')},
-  QT_DN:{fast:S1(38000,40000,2700,'12h – 24h'),save:S1(25000,29000,1800,'2 – 3 ngày')}
+  HN_DN:{fast:S3(48000,58000,63000,6200,'36h – 40h'),save:S3(43000,48000,53000,4700,'2 – 3 ngày')},
+  X_DN:{fast:S3(43000,48000,53000,5200,'36h – 40h'),save:S3(28000,33000,38000,4200,'2 – 3 ngày')},
+  HN_QT:{fast:S3(43000,43000,48000,4700,'18h – 30h'),save:S3(33000,38000,43000,3700,'36h – 48h')},
+  TH_QT:{fast:S3(33000,38000,40000,2700,'18h – 30h'),save:S3(25000,29000,33000,2200,'36h – 48h')},
+  X_QT:{fast:S3(28000,33000,38000,2200,'12h – 24h'),save:S3(23000,25000,29000,1700,'36h – 48h')},
+  QT_DN:{fast:S1(38000,40000,2700,'12h – 24h'),save:S1(25000,29000,1800,'36h – 48h')}
 };
 function isPair(a,b,x,y){return (a===x&&b===y)||(a===y&&b===x)}
 function getRoute(a,b){
@@ -370,7 +357,7 @@ function baseFee(t,w,mode){
 /* Xe máy, xe đạp: 8 cột tuyến */
 const XE=[
   {n:'Xe máy đến 110cc',g:'xm',p:[260000,318000,318000,400000,550000,500000,340000,430000]},
-  {n:'Xe máy trên 110cc',g:'xm',p:[318000,375000,375000,500000,650000,600000,440000,490000]},
+  {n:'Xe máy trên 110cc',g:'xm',p:[318000,375000,375000,500000,650000,600000,440000,530000]},
   {n:'Xe máy trên 125cc',g:'xm',p:[375000,433000,433000,575000,750000,600000,550000,580000]},
   {n:'Xe máy trên 150cc',g:'xm',p:[430000,480000,480000,600000,900000,750000,570000,680000]},
   {n:'Xe máy trên 175cc',g:'xm',p:[480000,530000,530000,600000,1050000,800000,590000,730000]},
@@ -441,10 +428,10 @@ function read(){
     sp:$('sp').value,nhr:+$('nhr').value,xe:+$('xe').value,qty:Math.max(1,parseInt($('qty').value)||1),
     cat:$('cat').value,from:$('from').value,to:$('to').value,
     plan:document.querySelector('input[name=plan]:checked').value,
-    w:dec($('w').value),pk:Math.max(1,parseInt($('pk').value)||1),L:dec($('dl').value),W:dec($('dw').value),H:dec($('dh').value),
-    over:$('over').checked,overFee:$('overFee').value.trim()===''?null:int($('overFee').value),esc:+$('esc').value,tix:Math.max(1,parseInt($('tix').value)||1),rnd:$('rnd').value,
+    w:dec($('w').value),L:dec($('dl').value),W:dec($('dw').value),H:dec($('dh').value),
+    over:$('over').checked,esc:+$('esc').value,tix:Math.max(1,parseInt($('tix').value)||1),rnd:$('rnd').value,
     pick:$('pick').value,del:$('del').value,offP:$('offP').checked,offD:$('offD').checked,kmP:dec($('kmP').value),kmD:dec($('kmD').value),
-    heavy:$('heavy').value.trim()===''?null:int($('heavy').value),val:int($('val').value),cod:int($('cod').value),mart:$('mart').checked,gate:$('gate').checked,ret:$('ret').value
+    val:int($('val').value),cod:int($('cod').value),mart:$('mart').checked,gate:$('gate').checked,ret:$('ret').value
   };
 }
 
@@ -467,10 +454,10 @@ function compute(s){
     routeName=`${REG[s.from]} → ${REG[s.to]}`;
     add(row.n,p*s.qty,`${s.qty} × ${money(p)}`);
     freightAmt=p*s.qty;
-    time=col<4?'2 – 3 ngày':'3 – 4 ngày';
+    time=col<4?'36h – 48h':'2 – 3 ngày';
     pickReg=s.from;delReg=s.to;
-    if(row.g==='gate'&&s.gate)add('Phụ thu vé ra vào cửa bến',10000*s.qty,`${s.qty} × 10.000đ`);
-    warn.push('Không áp dụng tại văn phòng Trần Duy Hưng (Hà Nội), Lý Thường Kiệt (Nghệ An) và Lê Duẩn (Hà Tĩnh).');
+    if((row.g==='gate'||row.g==='xm')&&s.gate&&(s.from==='HN'||s.to==='HN'))add('Phụ thu vé ra vào cửa bến (Bưu cục Ngọc Hồi)',10000*s.qty,`${s.qty} × 10.000đ`);
+    warn.push('Không áp dụng tại văn phòng Thanh Xuân (Hà Nội) và Lê Duẩn (Hà Tĩnh).');
     if(row.g!=='bike'&&isPair(s.from,s.to,'DN','TH')&&row.n.includes('Xe máy'))info.push('Xe máy Đà Nẵng gửi Thanh Hóa: trả tại Vinh hoặc Hà Tĩnh, sau đó chuyển tiếp nội bộ.');
     const side=(mode,reg,who)=>{
       if(mode==='home'){
@@ -501,9 +488,9 @@ function compute(s){
     const t=tar[plan];time=t.time;pickReg=s.from;delReg=s.to;
     let wc=wReal;
     if(s.L>0&&s.W>0&&s.H>0){
-      const v=Math.max(s.L,8)*Math.max(s.W,8)*Math.max(s.H,8)/6000*s.pk;
-      if(v-wReal>10){wc=v;info.push(`Tính theo cân quy đổi ${kgTxt(v)}kg${s.pk>1?` (${s.pk} kiện)`:''}, lớn hơn cân thực ${kgTxt(v-wReal)}kg.`)}
-      else info.push(`Cân quy đổi ${kgTxt(v)}kg${s.pk>1?` (${s.pk} kiện)`:''} chênh không quá 10kg nên tính theo cân thực.`);
+      const v=Math.max(s.L,8)*Math.max(s.W,8)*Math.max(s.H,8)/6000;
+      if(v-wReal>10){wc=v;info.push(`Tính theo cân quy đổi ${kgTxt(v)}kg (lớn hơn cân thực ${kgTxt(v-wReal)}kg).`)}
+      else info.push(`Cân quy đổi ${kgTxt(v)}kg chênh không quá 10kg nên tính theo cân thực.`);
     }
     if(!isSp2&&s.esc>0){
       const allow=s.esc*s.tix;wc=Math.max(0,wc-allow);
@@ -563,21 +550,15 @@ function compute(s){
     if(s.cod<=2e6)add('Phí phát hàng thu COD',15000,'Đến 2 triệu đồng');
     else add('Phí phát hàng thu COD',s.cod*0.008,`0,8% × ${money(s.cod)}`);
   }
-  if(!isVeh){
-    if(s.overFee!==null){if(s.overFee>0)add('Phụ phí hàng quá khổ',s.overFee,'Nhập thủ công')}
-    else if(s.over)add('Phụ phí hàng quá khổ',rs(wReal)*2500,`${rs(wReal)}kg × 2.500đ`);
-  }
-  if(!isVeh){
-    if(s.heavy>0)add('Phụ phí hàng nặng',s.heavy,'Nhập thủ công');
-    else if(!isSp1&&wReal>100&&s.heavy===null)info.push(`Hàng trên 100kg: chưa nhập phụ phí hàng nặng (biểu cước tham khảo ${money(rs(wReal)*1000)}).`);
-  }
+  if(!isVeh&&s.over)add('Phụ phí hàng quá khổ',rs(wReal)*2500,`${rs(wReal)}kg × 2.500đ`);
+  if(!isVeh&&!isSp1&&wReal>100)add('Phụ phí hàng nặng',rs(wReal)*1000,`Trên 100kg: ${rs(wReal)}kg × 1.000đ`);
   if(!isVeh&&s.mart)add('Phụ phí giao hàng siêu thị',wReal<=25?50000:100000,wReal<=25?'Đến 25kg':'Trên 25kg');
 
   if(!isVeh&&!isSp1&&s.val<=0&&cat!=='doc')info.push('Khách gửi hàng cần khai giá trị hàng (trừ giấy tờ).');
 
   const total=lines.reduce((a,l)=>a+l.amount,0);
   const retFee=rm(0.5*(rm(freightAmt)+declAmt));
-  return {lines,total,time,routeName,warn,info,ret:s.ret,retFee,wReal,isVeh,qty:s.qty,pk:s.pk};
+  return {lines,total,time,routeName,warn,info,ret:s.ret,retFee,wReal,isVeh,qty:s.qty};
 }
 
 /* ====== HIỂN THỊ ====== */
@@ -587,7 +568,7 @@ function paint(r,s){
   if(r.empty){rc.innerHTML=`<div class="empty">${r.empty}</div>`;$('barTotal').textContent='0đ';last=null;return}
   if(r.err){rc.innerHTML=`<div class="msg warn">${r.err}</div>`;$('barTotal').textContent='0đ';last=null;return}
   last={r,s};
-  const wTxt=r.isVeh?`${r.qty} chiếc`:`${r.pk>1?r.pk+' kiện · ':''}${kgTxt(r.wReal)}kg`;
+  const wTxt=r.isVeh?`${r.qty} chiếc`:`${kgTxt(r.wReal)}kg`;
   let h=`<div class="rhead"><span>Báo giá</span><span class="stamp">VAT đã gồm</span></div>
   <div class="route">${r.routeName}</div>
   <div class="meta">${wTxt} · Toàn trình ${r.time}</div><hr class="dash">`;
@@ -602,12 +583,10 @@ function updateUI(s){
   const veh=s.kind==='vehicle',sp=s.kind==='special',sp1=sp&&s.sp==='1',sp2=sp&&s.sp==='2';
   $('boxSp').hidden=!sp;$('boxVeh').hidden=!veh;$('boxCat').hidden=s.kind!=='normal';
   $('boxFT').hidden=sp1;$('boxNhr').hidden=!sp1;
-  $('secPlan').hidden=veh||sp1;$('secW').hidden=veh;$('pkHint').hidden=!(s.pk>1);
+  $('secPlan').hidden=veh||sp1;$('secW').hidden=veh;
   $('rowEsc').hidden=s.kind!=='normal';
-  $('boxMart').hidden=veh;$('boxHeavy').hidden=veh;
-  $('overFee').placeholder=(s.over&&s.w>0)?'Tự tính: '+money(rs(s.w)*2500):'Tự tính: không thu';
-  $('heavy').placeholder='Nhập số tiền';
-  const xg=XE[s.xe]&&XE[s.xe].g;$('boxGate').hidden=!(veh&&xg==='gate');
+  $('boxMart').hidden=veh;
+  const xg=XE[s.xe]&&XE[s.xe].g;$('boxGate').hidden=!(veh&&(xg==='gate'||xg==='xm')&&(s.from==='HN'||s.to==='HN'));
   $('spHint').textContent=sp1?'Chỉ áp dụng cho VP Ninh Hiệp và VP Đồng Xuân, tuyến Hà Tĩnh, Nghệ An, Thanh Hóa đi Hà Nội và ngược lại.':'Đến 2kg tính theo gói cước thường, mỗi kg tiếp theo tính giá riêng theo tuyến.';
   $('valHint').textContent=veh||sp1?'Không bắt buộc khai giá trị với nhóm hàng này.':'Hàng COD miễn phụ phí khai giá, trừ phần giá trị vượt tiền thu hộ.';
   $('kmP').disabled=!s.offP;$('kmD').disabled=!s.offD;
@@ -645,7 +624,7 @@ $('swap').addEventListener('click',()=>{const a=$('from').value;$('from').value=
 $('reset').addEventListener('click',()=>{f.reset();$('from').value='NA';$('to').value='HN';render()});
 $('copy').addEventListener('click',async()=>{
   if(!last)return;const {r}=last;
-  const t=[`BÁO GIÁ CƯỚC VĂN MINH`,`Tuyến: ${r.routeName}`,`${r.isVeh?r.qty+' chiếc':(r.pk>1?r.pk+' kiện · ':'')+kgTxt(r.wReal)+'kg'} · Toàn trình ${r.time}`,'',
+  const t=[`BÁO GIÁ CƯỚC VĂN MINH`,`Tuyến: ${r.routeName}`,`${r.isVeh?r.qty+' chiếc':kgTxt(r.wReal)+'kg'} · Toàn trình ${r.time}`,'',
     ...r.lines.map(l=>`- ${l.label}: ${money(l.amount)}${l.note?' ('+l.note+')':''}`),'',`TỔNG CƯỚC: ${money(r.total)} (đã gồm VAT)`].join('\n');
   const b=$('copy');
   try{await navigator.clipboard.writeText(t);b.textContent='Đã sao chép'}catch(e){
