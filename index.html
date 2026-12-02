@@ -206,11 +206,15 @@ details.adv summary{cursor:pointer;color:var(--brand);font-weight:500;min-height
 
       <section class="sec" id="secW">
         <h2>Khối lượng</h2>
+        <label class="fld"><span class="l">Trọng lượng thực</span>
+          <span class="unit"><input id="w" type="text" inputmode="decimal" placeholder="VD: 2,5"><i>kg</i></span></label>
         <div class="row two">
-          <label class="fld"><span class="l">Trọng lượng thực</span>
-            <span class="unit"><input id="w" type="text" inputmode="decimal" placeholder="VD: 2,5"><i>kg</i></span></label>
-          <label class="chk" style="align-self:end;min-height:44px"><input type="checkbox" id="over"><span>Hàng quá khổ<small>một chiều dài hơn 3m</small></span></label>
+          <label class="fld"><span class="l">Phụ phí hàng nặng <small>(nhập tay)</small></span>
+            <span class="unit"><input id="heavy" class="money" type="text" inputmode="numeric" placeholder="0"><i>đ</i></span></label>
+          <label class="fld"><span class="l">Phụ phí hàng quá khổ <small>(nhập tay)</small></span>
+            <span class="unit"><input id="over" class="money" type="text" inputmode="numeric" placeholder="0"><i>đ</i></span></label>
         </div>
+        <p class="hint">Hàng nặng: kiện trên 100kg cộng 1.000đ/kg (trừ hàng đặc thù Ninh Hiệp, Đồng Xuân). Hàng quá khổ: một chiều dài hơn 3m, cộng 2.500đ/kg. Để trống nếu không phát sinh.</p>
         <details class="adv">
           <summary>Kích thước, hàng đi theo người, cách làm tròn</summary>
           <div class="row three" style="margin-top:10px">
@@ -429,7 +433,7 @@ function read(){
     cat:$('cat').value,from:$('from').value,to:$('to').value,
     plan:document.querySelector('input[name=plan]:checked').value,
     w:dec($('w').value),L:dec($('dl').value),W:dec($('dw').value),H:dec($('dh').value),
-    over:$('over').checked,esc:+$('esc').value,tix:Math.max(1,parseInt($('tix').value)||1),rnd:$('rnd').value,
+    over:int($('over').value),heavy:int($('heavy').value),esc:+$('esc').value,tix:Math.max(1,parseInt($('tix').value)||1),rnd:$('rnd').value,
     pick:$('pick').value,del:$('del').value,offP:$('offP').checked,offD:$('offD').checked,kmP:dec($('kmP').value),kmD:dec($('kmD').value),
     val:int($('val').value),cod:int($('cod').value),mart:$('mart').checked,gate:$('gate').checked,ret:$('ret').value
   };
@@ -550,8 +554,8 @@ function compute(s){
     if(s.cod<=2e6)add('Phí phát hàng thu COD',15000,'Đến 2 triệu đồng');
     else add('Phí phát hàng thu COD',s.cod*0.008,`0,8% × ${money(s.cod)}`);
   }
-  if(!isVeh&&s.over)add('Phụ phí hàng quá khổ',rs(wReal)*2500,`${rs(wReal)}kg × 2.500đ`);
-  if(!isVeh&&!isSp1&&wReal>100)add('Phụ phí hàng nặng',rs(wReal)*1000,`Trên 100kg: ${rs(wReal)}kg × 1.000đ`);
+  if(!isVeh&&s.over>0)add('Phụ phí hàng quá khổ',s.over,'Nhập thủ công');
+  if(!isVeh&&s.heavy>0)add('Phụ phí hàng nặng',s.heavy,'Nhập thủ công');
   if(!isVeh&&s.mart)add('Phụ phí giao hàng siêu thị',wReal<=25?50000:100000,wReal<=25?'Đến 25kg':'Trên 25kg');
 
   if(!isVeh&&!isSp1&&s.val<=0&&cat!=='doc')info.push('Khách gửi hàng cần khai giá trị hàng (trừ giấy tờ).');
