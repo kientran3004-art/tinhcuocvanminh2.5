@@ -400,6 +400,7 @@ function gaoRate(a,b){
   if(isPair(a,b,'HN','QT'))return 2200;
   if(isPair(a,b,'HN','DN'))return 3200;
   if(m3.some(x=>isPair(a,b,'HN',x)))return 1200;
+  if(m3.includes(a)&&m3.includes(b))return 1200; /* Thanh Hóa ↔ Nghệ An ↔ Hà Tĩnh */
   if(m3.some(x=>isPair(a,b,'QT',x))||isPair(a,b,'QT','DN'))return 1200;
   if(m3.some(x=>isPair(a,b,'DN',x)))return 2200;
   return null;
@@ -505,7 +506,7 @@ function compute(s){
     else if(isSp2){
       const rate=gaoRate(s.from,s.to);
       if(rate==null){
-        warn.push('Giá mỗi kg của nhóm gạo, sơn, bánh ram, boong bia chỉ áp dụng cho tuyến liên tỉnh. Đã tính theo cước thông thường.');
+        warn.push('Nhóm gạo, sơn, bánh ram, boong bia chưa có giá mỗi kg cho tuyến này (nội tỉnh hoặc chưa có trong biểu cước). Đã tính theo cước thông thường.');
         const b=baseFee(t,wc,s.rnd);add(`Cước vận chuyển · gói ${planName}`,b.fee,b.k?`${money(b.p)} (đến ${kgTxt(b.mx)}kg) + ${b.k}kg × ${money(t.extra)}`:`Mức đến ${kgTxt(b.mx)}kg`);freightAmt=b.fee;
       }else{
         const b=baseFee(t,Math.min(wc,2),s.rnd);const k=wc>2?roundKg(wc-2,s.rnd):0;
